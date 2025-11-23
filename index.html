@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatusFlow - Automate Your WhatsApp Status Updates</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'whatsapp': '#25D366',
+                        'whatsapp-dark': '#128C7E',
+                        'whatsapp-darker': '#075E54',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-whatsapp to-whatsapp-dark bg-clip-text text-transparent">
+                            <i class="fab fa-whatsapp text-whatsapp"></i> StatusFlow
+                        </h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#features" class="text-gray-700 hover:text-whatsapp transition duration-300">Features</a>
+                        <a href="#how-it-works" class="text-gray-700 hover:text-whatsapp transition duration-300">How It Works</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-whatsapp transition duration-300">Pricing</a>
+                        <a href="#contact" class="text-gray-700 hover:text-whatsapp transition duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block bg-whatsapp text-white px-6 py-2 rounded-lg hover:bg-whatsapp-dark transition duration-300 font-semibold">
+                        Get Started
+                    </button>
+                    <button class="md:hidden text-gray-700 hover:text-whatsapp">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-whatsapp via-whatsapp-dark to-whatsapp-darker text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Automate Your WhatsApp Status
+                        <span class="block text-yellow-300">Like Never Before</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl mb-8 text-gray-100">
+                        Save time and grow your business by automatically posting text and images to your WhatsApp status on your schedule.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-white text-whatsapp-dark px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                            Start Free Trial
+                        </button>
+                        <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-whatsapp-dark transition duration-300">
+                            Watch Demo
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center justify-center lg:justify-start gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-yellow-300"></i>
+                            <span>No Credit Card Required</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-yellow-300"></i>
+                            <span>14-Day Free Trial</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-white/20">
+                        <div class="bg-white rounded-2xl p-6 text-gray-800">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 bg-whatsapp rounded-full flex items-center justify-center">
+                                    <i class="fab fa-whatsapp text-white text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold">Your Business</h3>
+                                    <p class="text-sm text-gray-500">Online</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="fas fa-clock text-whatsapp"></i>
+                                        <span class="font-semibold text-sm">Scheduled Post</span>
+                                    </div>
+                                    <p class="text-sm">📸 New product launch!</p>
+                                    <p class="text-xs text-gray-500 mt-1">Posted automatically at 9:00 AM</p>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <i class="fas fa-check-circle text-green-500"></i>
+                                        <span class="font-semibold text-sm">Status Active</span>
+                                    </div>
+                                    <p class="text-sm">🎉 Special offer today!</p>
+                                    <p class="text-xs text-gray-500 mt-1">Posted automatically at 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Powerful Features for Your Business
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Everything you need to automate and grow your WhatsApp presence
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gradient-to-br from-whatsapp/10 to-whatsapp-dark/10 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-whatsapp/20">
+                    <div class="w-16 h-16 bg-whatsapp rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Scheduling</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Set up your posts in advance with custom intervals. Post daily, weekly, or at specific times that work best for your audience.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-blue-200">
+                    <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-images text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Image & Text Support</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Upload images, add text, or combine both. Support for multiple formats and automatic optimization for WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-purple-200">
+                    <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-layer-group text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Content Library</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Build a library of reusable content. Save your best posts and schedule them to repeat automatically.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-orange-200">
+                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Analytics Dashboard</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Track your status performance. See which posts get the most views and engagement to optimize your strategy.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-pink-200">
+                    <div class="w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Multi-Device Sync</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Manage your status updates from any device. Access your dashboard from desktop, tablet, or mobile.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-teal-200">
+                    <div class="w-16 h-16 bg-teal-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Secure & Private</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Your data is encrypted and secure. We never store your WhatsApp credentials. Your privacy is our priority.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    How StatusFlow Works
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Get started in minutes and automate your WhatsApp status updates
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-whatsapp rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-white text-3xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Sign Up</h3>
+                    <p class="text-gray-600">
+                        Create your free account in seconds. No credit card required.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-whatsapp-dark rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-white text-3xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Connect WhatsApp</h3>
+                    <p class="text-gray-600">
+                        Securely link your WhatsApp account using our encrypted connection.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-whatsapp rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-white text-3xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Create Content</h3>
+                    <p class="text-gray-600">
+                        Upload images, write text, and build your content library.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-whatsapp-dark rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-white text-3xl font-bold">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Schedule & Automate</h3>
+                    <p class="text-gray-600">
+                        Set your schedule and let StatusFlow handle the rest automatically.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                        Why Business Owners Love StatusFlow
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-whatsapp rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Save Hours Every Week</h3>
+                                <p class="text-gray-600">
+                                    Stop manually posting to WhatsApp status. Automate your updates and focus on growing your business.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-whatsapp rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Consistent Engagement</h3>
+                                <p class="text-gray-600">
+                                    Never miss a post. Keep your audience engaged with regular, scheduled updates that build trust.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-whatsapp rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Grow Your Business</h3>
+                                <p class="text-gray-600">
+                                    Reach more customers with strategic posting times. Increase visibility and drive more sales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-whatsapp to-whatsapp-dark rounded-3xl p-8 text-white shadow-2xl">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-users text-3xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-bold">10,000+</div>
+                                    <div class="text-gray-200">Active Users</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-paper-plane text-3xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-bold">1M+</div>
+                                    <div class="text-gray-200">Status Updates Sent</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-star text-3xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-4xl font-bold">4.9/5</div>
+                                    <div class="text-gray-200">Average Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+                    Simple, Transparent Pricing
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Choose the plan that works best for your business
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition duration-300 border-2 border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-900">$9</span>
+                        <span class="text-gray-600">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">50 status updates/month</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Image & text support</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Basic scheduling</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Email support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-200 text-gray-900 py-3 rounded-lg font-semibold hover:bg-gray-300 transition duration-300">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="bg-gradient-to-br from-whatsapp to-whatsapp-dark rounded-2xl p-8 shadow-2xl hover:scale-105 transition duration-300 border-4 border-yellow-300 transform relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-300 text-whatsapp-dark px-4 py-1 rounded-full text-sm font-bold">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Professional</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$29</span>
+                        <span class="text-white/80">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span class="text-white">Unlimited status updates</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span class="text-white">Image & text support</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span class="text-white">Advanced scheduling</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span class="text-white">Content library</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span class="text-white">Analytics dashboard</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-yellow-300"></i>
+                            <span class="text-white">Priority support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-white text-whatsapp-dark py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition duration-300 border-2 border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gray-900">$99</span>
+                        <span class="text-gray-600">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Everything in Professional</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Multiple WhatsApp accounts</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Team collaboration</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Custom integrations</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-whatsapp"></i>
+                            <span class="text-gray-600">Dedicated support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-200 text-gray-900 py-3 rounded-lg font-semibold hover:bg-gray-300 transition duration-300">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-whatsapp via-whatsapp-dark to-whatsapp-darker text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                Ready to Automate Your WhatsApp Status?
+            </h2>
+            <p class="text-xl mb-8 text-gray-100">
+                Join thousands of business owners who are saving time and growing their business with StatusFlow
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-whatsapp-dark px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                    Start Your Free Trial
+                </button>
+                <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-whatsapp-dark transition duration-300">
+                    Schedule a Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-whatsapp to-whatsapp-dark bg-clip-text text-transparent">
+                        <i class="fab fa-whatsapp text-whatsapp"></i> StatusFlow
+                    </h3>
+                    <p class="text-gray-400">
+                        Automate your WhatsApp status updates and grow your business effortlessly.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#features" class="hover:text-whatsapp transition">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-whatsapp transition">Pricing</a></li>
+                        <li><a href="#how-it-works" class="hover:text-whatsapp transition">How It Works</a></li>
+                        <li><a href="#" class="hover:text-whatsapp transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-whatsapp transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-whatsapp transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-whatsapp transition">Careers</a></li>
+                        <li><a href="#contact" class="hover:text-whatsapp transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-whatsapp transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-whatsapp transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-whatsapp transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-whatsapp transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 StatusFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
